@@ -1,0 +1,67 @@
+# RBAC for the EnvZero pipeline role (FirewallAudit-Env0-Role).
+# Kept outside templates/ on purpose: Helm must not manage its own deployer's permissions.
+#
+# Apply once, as a cluster admin:
+#   kubectl apply -f helm-chart/rbac/firewall-audit-deployer.yaml
+#
+# Also requires this entry in the kube-system/aws-auth ConfigMap (mapRoles):
+#   - rolearn: arn:aws:iam::503708563173:role/FirewallAudit-Env0-Role
+#     username: firewall-audit-env0
+#
+# Two namespaces are involved:
+#   default   - where the Helm release record (Secret sh.helm.release.v1.fwaudit.vN) is stored
+#   fwaudit   - where the chart's Deployment, Service and Ingress live (namespace set in templates)
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: firewall-audit-helm-state
+  namespace: default
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    verbs: [get, list, create, update, patch, delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: firewall-audit-helm-state
+  namespace: default
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: firewall-audit-helm-state
+subjects:
+  - apiGroup: rbac.authorization.k8s.io
+    kind: User
+    name: firewall-audit-env0
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: firewall-audit-deployer
+  namespace: fwaudit
+rules:
+  - apiGroups: [""]
+    resources: [services]
+    verbs: [get, list, create, update, patch, delete]
+  - apiGroups: ["apps"]
+    resources: [deployments]
+    verbs: [get, list, create, update, patch, delete]
+  - apiGroups: ["networking.k8s.io"]
+    resources: [ingresses]
+    verbs: [get, list, create, update, patch, delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: firewall-audit-deployer
+  namespace: fwaudit
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: firewall-audit-deployer
+subjects:
+  - apiGroup: rbac.authorization.k8s.io
+    kind: User
+    name: firewall-audit-env0

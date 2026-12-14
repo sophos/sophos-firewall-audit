@@ -76,23 +76,23 @@ awk 'BEGIN {print "-----BEGIN RSA PRIVATE KEY-----"}
      {gsub(/ /, ""); for (i = 1; i <= length($0); i += 64) print substr($0, i, 64)} 
      END {print "-----END RSA PRIVATE KEY-----"}' > ~/.docker/key.pem
 
-# Assume AWS role
-echo "[INFO] Assuming AWS role..."
-assume_role_output=$(aws sts assume-role --role-arn $ROLE_ARN --role-session-name factory-runner-pipeline)
-aws_access_key_id="$(echo "$assume_role_output" | jq -r '.Credentials.AccessKeyId')"
-aws_secret_access_key="$(echo "$assume_role_output" | jq -r '.Credentials.SecretAccessKey')"
-aws_session_token="$(echo "$assume_role_output" | jq -r '.Credentials.SessionToken')"
+# # Assume AWS role
+# echo "[INFO] Assuming AWS role..."
+# assume_role_output=$(aws sts assume-role --role-arn $ROLE_ARN --role-session-name factory-runner-pipeline)
+# aws_access_key_id="$(echo "$assume_role_output" | jq -r '.Credentials.AccessKeyId')"
+# aws_secret_access_key="$(echo "$assume_role_output" | jq -r '.Credentials.SecretAccessKey')"
+# aws_session_token="$(echo "$assume_role_output" | jq -r '.Credentials.SessionToken')"
 
-# Configure AWS CLI
-mkdir -p ~/.aws
-printf "%b" "[default]
-aws_access_key_id = ${aws_access_key_id}
-aws_secret_access_key = ${aws_secret_access_key}
-aws_session_token = ${aws_session_token}
-" > ~/.aws/credentials
+# # Configure AWS CLI
+# mkdir -p ~/.aws
+# printf "%b" "[default]
+# aws_access_key_id = ${aws_access_key_id}
+# aws_secret_access_key = ${aws_secret_access_key}
+# aws_session_token = ${aws_session_token}
+# " > ~/.aws/credentials
 
-unset AWS_ACCESS_KEY_ID
-unset AWS_SECRET_ACCESS_KEY
+# unset AWS_ACCESS_KEY_ID
+# unset AWS_SECRET_ACCESS_KEY
 
 aws sts get-caller-identity
 
