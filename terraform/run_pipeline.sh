@@ -103,7 +103,7 @@ export REVISION=$(helm list --filter 'fwaudit' --output=json | jq -r '.[].revisi
 export TAG=$(python -c "import os; print(int(os.environ['REVISION']) + 1)")
 aws ecr get-login-password | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.eu-west-1.amazonaws.com
 IMAGE_NAME="$AWS_ACCOUNT_ID.dkr.ecr.eu-west-1.amazonaws.com/fwaudit-results:$TAG"
-docker build -f ../docker/Dockerfile ../docker -t "$IMAGE_NAME" --iidfile /tmp/docker_image_id
+docker build --pull -f ../docker/Dockerfile ../docker -t "$IMAGE_NAME" --iidfile /tmp/docker_image_id
 docker push "$IMAGE_NAME"
 docker rmi "$(cat /tmp/docker_image_id)"
 rm -f /tmp/docker_image_id
