@@ -98,7 +98,7 @@ def eval_ips_policies(fw_obj: SophosFirewall,
 
     output.append([
             "IPS Status",
-            "(Protect > Intrusion prevention > IPS policies",
+            "Protect > Intrusion prevention > IPS policies",
             "enabled/disabled",
             result_dict["ips_status"]["expected"],
             actual_output,
@@ -114,7 +114,7 @@ def eval_ips_policies(fw_obj: SophosFirewall,
 
     output.append([
             "IPS Policies",
-            "(Protect > Intrusion prevention > IPS policies",
+            "Protect > Intrusion prevention > IPS policies",
             "ips policies",
             "\n".join(result_dict["policies"]["expected"]),
             actual_output,

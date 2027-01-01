@@ -13,7 +13,7 @@ Environment Variables
 If using HashiCorp Vault:
 VAULT_MOUNT_POINT = HashiCorp Vault Mount Point (ex. kv)
 VAULT_SECRET_PATH = HashiCorp Vault Secret path
-VAULT_SECRET_KEY = HashiCore Vault Secret Key
+VAULT_SECRET_KEY = HashiCorp Vault Secret Key
 ROLEID = HashiCorp Vault Role ID
 SECRETID = HashiCorp Vault Secret ID
 
